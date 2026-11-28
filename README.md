@@ -62,7 +62,7 @@ This is the “keep the decent-artizen data alive” path for people who want to
 
 ### Optional Ommm settlement bridge (not deployed)
 
-`OmmmSettlementFundingAdapter` can mint from its own approved Ommm pool and atomically credit an allowlisted fund in the shared settlement router. The router continues to enforce its existing asset approval, fund balance, contributor approval, payroll role, and work-reference rules; the adapter cannot pay contributors directly. Its funding role and destination-fund allowlist must be configured explicitly. The adapter and tests do not imply that Ommm is deployed, approved as a router asset, or enabled for Busking.
+`OmmmSettlementFundingAdapter` can mint from its own approved Ommm pool and atomically credit an allowlisted fund in the shared settlement router. The router continues to enforce its existing asset approval, fund balance, contributor approval, payroll role, and work-reference rules; the adapter cannot pay contributors directly. Its funding role and destination-fund allowlist must be configured explicitly. Shared Ommm v1 is deployed on Base at `0xD3244Ac3552e983bdf2b9DD5c0FE51410447b778` (DLang `public/dlang/ommm-deployment.json`). The adapter itself is not deployed, and the router has not yet approved Ommm as an asset or enabled it for Busking.
 
 Receiving acceptance uses the actual shared `Ommm.sol` and
 `DLangOmmmLearningPool.sol` from DLang draft #10 (`a79892e15c27d708890a620d1fdfcc031a8e926d`),
