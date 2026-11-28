@@ -60,6 +60,26 @@ If you run a Kubo/IPFS node and register it through the ArtFi network registry:
 
 This is the “keep the decent-artizen data alive” path for people who want to help power the network without needing an immediate funding request.
 
+### Optional Ommm settlement bridge (not deployed)
+
+`OmmmSettlementFundingAdapter` can mint from its own approved Ommm pool and atomically credit an allowlisted fund in the shared settlement router. The router continues to enforce its existing asset approval, fund balance, contributor approval, payroll role, and work-reference rules; the adapter cannot pay contributors directly. Its funding role and destination-fund allowlist must be configured explicitly. The adapter and tests do not imply that Ommm is deployed, approved as a router asset, or enabled for Busking.
+
+Receiving acceptance uses the actual shared `Ommm.sol` and
+`DLangOmmmLearningPool.sol` from DLang draft #10 (`a79892e15c27d708890a620d1fdfcc031a8e926d`),
+compiled by its `contract-tools/ommm-artifact.mjs`, not duplicated token code. The
+local `test/integration/OmmmActual.cjs` verifies reward/gift payouts, invariant
+mint-time redemption price, independent learning allowance, exact 10% dilution
+boundary and transaction rollback:
+
+```sh
+DLANG_CONTRACT_TOOLS=/path/to/DLang/contract-tools npx hardhat test test/integration/OmmmActual.cjs
+```
+
+This is a local synthetic-USDC rehearsal, not deployment or funding. Deployment,
+pool funding, router asset/fund authorization and worker/frontend activation are
+separate gates. Old Voice playback obligations must be reconciled before any pilot
+retirement or recovery; token inventory alone is not evidence of no obligations.
+
 ## Getting started today
 
 You do not need to deploy anything. ArtFi's contracts are already live; you just clone the repo, run it locally, and connect your wallet to the main deployed contracts.
