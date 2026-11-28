@@ -60,6 +60,26 @@ If you run a Kubo/IPFS node and register it through the ArtFi network registry:
 
 This is the “keep the decent-artizen data alive” path for people who want to help power the network without needing an immediate funding request.
 
+### Ommm settlement bridge (deployed on Base, pool not yet opened)
+
+`OmmmSettlementFundingAdapter` can mint from its own approved Ommm pool and atomically credit an allowlisted fund in the shared settlement router. The router continues to enforce its existing asset approval, fund balance, contributor approval, payroll role, and work-reference rules; the adapter cannot pay contributors directly. Its funding role and destination-fund allowlist must be configured explicitly. Shared Ommm v1 is deployed on Base at `0xD3244Ac3552e983bdf2b9DD5c0FE51410447b778` (DLang `public/dlang/ommm-deployment.json`). The adapter is deployed on Base at [`0xE04721e581C7647898B2a1fe36F3DB38f447e686`](https://basescan.org/address/0xE04721e581C7647898B2a1fe36F3DB38f447e686#code) (compiler 0.8.24, viaIR, optimizer runs 1, cancun; verified on BaseScan and Sourcify exact match). Admin and funding operator: `0x807061DF657A7697c04045dA7d16D941861cAABc`. Allowlisted funds `dbusk-promotionals` and `decentcanopy-promotionals` were created on the router for it, and the router approved Ommm as an asset; see `deployments/base-ommm-settlement-adapter.json`. `fundOmmm` stays unusable until the Ommm owner opens a pool for the adapter with `openPool` and deposits the USDC that `requiredAssets` reports for its budget. Prototype recovery remains enabled.
+
+Receiving acceptance uses the actual shared `Ommm.sol` and
+`DLangOmmmLearningPool.sol` from DLang draft #10 (`a79892e15c27d708890a620d1fdfcc031a8e926d`),
+compiled by its `contract-tools/ommm-artifact.mjs`, not duplicated token code. The
+local `test/integration/OmmmActual.cjs` verifies reward/gift payouts, invariant
+mint-time redemption price, independent learning allowance, exact 10% dilution
+boundary and transaction rollback:
+
+```sh
+DLANG_CONTRACT_TOOLS=/path/to/DLang/contract-tools npx hardhat test test/integration/OmmmActual.cjs
+```
+
+This is a local synthetic-USDC rehearsal, not deployment or funding. Deployment,
+pool funding, router asset/fund authorization and worker/frontend activation are
+separate gates. Old Voice playback obligations must be reconciled before any pilot
+retirement or recovery; token inventory alone is not evidence of no obligations.
+
 ## Getting started today
 
 You do not need to deploy anything. ArtFi's contracts are already live; you just clone the repo, run it locally, and connect your wallet to the main deployed contracts.
