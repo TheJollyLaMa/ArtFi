@@ -117,6 +117,10 @@ npm test
 
 Deploying your own copy of `ArtFiProtocol`, `ArtFiNetworkRegistry`, and `ArtFiSettlementRouter` with `scripts/deploy.js` is only for someone forking the entire system into their own independent network. That is not what we're suggesting here — everyone in this soft launch shares the same main contracts.
 
+### Reward NFT escrow sidecar (deployed on Base)
+
+The settlement router handles only ETH and ERC-20, so `RewardNftEscrow` is a shared sidecar that holds Supporter NFTs (ERC-1155) and allowlisted ERC-721 rewards for campaigns, promotions and live performances. Each lot is keyed by a `bytes32` escrow ID (for example, `keccak256("decentbusking:campaign:<id>")`). A depositor sends tokens with `safeTransferFrom(..., abi.encode(escrowId, claimDeadline))`. The releaser pays winners one at a time with a unique `workRef`. After the claim deadline, the depositor or admin reclaims whatever remains. Only collections allowlisted with `setTokenKind` and senders with `DEPOSITOR_ROLE` can deposit. It is deployed at [`0x7a3C23dcAaa4cF3e87a41bEF113aCFb490E86b91`](https://basescan.org/address/0x7a3C23dcAaa4cF3e87a41bEF113aCFb490E86b91#code) (compiler 0.8.24, viaIR, optimizer runs 1, cancun; verified on BaseScan and Sourcify with an exact match). The admin, depositor and releaser is `0x807061DF657A7697c04045dA7d16D941861cAABc`. The only allowlisted collection is the Base DecentNFT v0.2 Supporter collection `0xe63ec9f8228720baac2fd528c0a6d06b3dc5439b`; see `deployments/base-reward-nft-escrow.json`. Prototype recovery remains enabled. To redeploy, run `node scripts/deployRewardNftEscrow.mjs` to dry-run, then add `--broadcast` to deploy.
+
 ## Soft launch note
 
 ArtFi is ready for a soft launch with our first small group of participants.

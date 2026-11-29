@@ -1,0 +1,30 @@
+{
+  "contractName": "RewardNftEscrow",
+  "chainId": 8453,
+  "address": "0x7a3C23dcAaa4cF3e87a41bEF113aCFb490E86b91",
+  "deployer": "0x807061DF657A7697c04045dA7d16D941861cAABc",
+  "transactionHash": "0xdccc1b548fb82efc0fff63928ab9807b766b073dc5c8cea96a5d4e56ec5a5d19",
+  "blockNumber": 63624621,
+  "constructorArgs": [
+    "0x807061DF657A7697c04045dA7d16D941861cAABc",
+    "0x807061DF657A7697c04045dA7d16D941861cAABc",
+    "0x807061DF657A7697c04045dA7d16D941861cAABc",
+    [
+      "0xe63ec9f8228720baac2fd528c0a6d06b3dc5439b"
+    ]
+  ],
+  "defaultAdmin": "0x807061DF657A7697c04045dA7d16D941861cAABc",
+  "depositor": "0x807061DF657A7697c04045dA7d16D941861cAABc",
+  "releaser": "0x807061DF657A7697c04045dA7d16D941861cAABc",
+  "erc1155Tokens": [
+    "0xe63ec9f8228720baac2fd528c0a6d06b3dc5439b"
+  ],
+  "compiler": {
+    "solc": "0.8.24",
+    "viaIR": true,
+    "optimizerRuns": 1,
+    "evmVersion": "cancun"
+  },
+  "runtimeCodeHash": "0x67ffa3409dbe285be525305e208a2684b365b2cc35e23eb2114a2a6397395fac",
+  "prototypeRecovery": true
+}
