@@ -1,0 +1,46 @@
+{
+  "chainId": 8453,
+  "router": "0x8ecca903e2a6Daa8CCbB933700e4F2C58C44A4B5",
+  "ommm": "0xD3244Ac3552e983bdf2b9DD5c0FE51410447b778",
+  "operator": "0x807061DF657A7697c04045dA7d16D941861cAABc",
+  "steps": [
+    {
+      "label": "createFund dbusk-promotionals",
+      "tx": "0xb65921856274d9c1a559ff56c1ebb9444d25a93f110b7ee70a367d8a53c676bf",
+      "block": 63508539,
+      "metadataUri": "ipfs://bafkreicvfi47jwywk2ush37i2cug3hkjtwzcvk3qzsouwimluccfshx2l4"
+    },
+    {
+      "label": "createFund decentcanopy-promotionals",
+      "tx": "0x042fa0febef620c24d1b61f218f051ddf288c2afd4eeb48244751089f5d75dec",
+      "block": 63508564,
+      "metadataUri": "ipfs://bafkreigagi5wxveujatsehzqbxerdrlu6o2d75s5gdhpa73ec3szsafbaq"
+    },
+    {
+      "label": "setAssetApproved Ommm",
+      "tx": "0x8c1f7d236ff5b20c5b6587d98fece3ff14ecbbd9eee59060ae854534763ff709",
+      "block": 63508610
+    }
+  ],
+  "adapter": {
+    "address": "0xE04721e581C7647898B2a1fe36F3DB38f447e686",
+    "tx": "0x2422b9b36b13fc87198af1b18def0713c818a2e7dd1ce0de38df06e20b68d628",
+    "block": 63508587,
+    "constructorArgs": [
+      "0x807061DF657A7697c04045dA7d16D941861cAABc",
+      "0x807061DF657A7697c04045dA7d16D941861cAABc",
+      "0xD3244Ac3552e983bdf2b9DD5c0FE51410447b778",
+      "0x8ecca903e2a6Daa8CCbB933700e4F2C58C44A4B5",
+      [
+        "0x5e77174827ff518c9a1c5df7f348e22c158ac86ebd293cdad221466632b5b7f8",
+        "0x993be6b09fa9906ce0f6bdca1d0b7292cf65b665ae61bd21e145e964bc4dce53"
+      ]
+    ],
+    "defaultAdmin": "0x807061DF657A7697c04045dA7d16D941861cAABc",
+    "fundingOperator": "0x807061DF657A7697c04045dA7d16D941861cAABc",
+    "allowedFunds": [
+      "dbusk-promotionals",
+      "decentcanopy-promotionals"
+    ]
+  }
+}
