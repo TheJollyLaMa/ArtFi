@@ -2,7 +2,6 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 
 const {
-  ARTIZEN_LOGO_URL,
   ENS_ETH_LOGO_URL,
   ARTWORKS,
   artworkIndex,
@@ -22,7 +21,7 @@ test('contains 25 unique 10x10 branded emoji artworks', () => {
   for (const artwork of ARTWORKS) {
     assert.equal(artwork.rows.length, 10, artwork.name);
     for (const row of artwork.rows) assert.equal(row.length, 10, artwork.name);
-    assert.ok(artwork.rows.flat().includes('🟢'), `${artwork.name} lacks the Artizen motif`);
+    assert.ok(artwork.rows.flat().includes('🟢'), `${artwork.name} lacks the green motif`);
     assert.ok(artwork.rows.flat().includes('💠'), `${artwork.name} lacks the ENS/ETH motif`);
   }
 });
@@ -36,19 +35,18 @@ test('selects artwork deterministically and rotates across event inputs', () => 
   assert.equal(selected.size, 25);
 });
 
-test('renders a visible 10x10 grid with both logo assets inside artwork cells', () => {
+test('renders a visible 10x10 grid with the ENS/ETH asset, no Artizen logo and no dropdown', () => {
   const rendered = renderArtFiComment('✅ Queued 25 ART.', 30, 'merged-payroll');
   assert.match(rendered, /✅ Queued 25 ART\./);
-  assert.match(rendered, new RegExp(ARTIZEN_LOGO_URL.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
   assert.match(rendered, new RegExp(ENS_ETH_LOGO_URL.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
-  assert.match(rendered, /alt="Artizen logo"/);
+  assert.doesNotMatch(rendered, /artizen/i);
   assert.match(rendered, /alt="ENS and Ethereum logo"/);
   assert.doesNotMatch(rendered, /<details>|<summary>|```/);
 
   const table = renderArtworkTable(selectArtwork(30, 'merged-payroll'));
   assert.equal((table.match(/<tr>/g) || []).length, 10);
   assert.equal((table.match(/<td /g) || []).length, 100);
-  assert.match(table, /<td align="center"><img[^>]+Artizen logo[^>]*><\/td>/);
+  assert.match(table, /<td align="center">🟢<\/td>/);
   assert.match(table, /<td align="center"><img[^>]+ENS and Ethereum logo[^>]*><\/td>/);
 });
 
@@ -80,7 +78,7 @@ test('production builders preserve merged, testing, and settlement messages', ()
   assert.match(comments[4], /Tx: 0x123/);
 
   for (const rendered of comments) {
-    assert.match(rendered, /Artizen logo/);
+    assert.doesNotMatch(rendered, /artizen/i);
     assert.match(rendered, /ENS and Ethereum logo/);
   }
 });
