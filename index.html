@@ -172,12 +172,10 @@
     }
 
     .coin {
-      width: 100%;
-      max-width: none;
+      width: min(100%, 320px);
       display: block;
       margin: 0 auto;
-      border-radius: 50%;
-      box-shadow: 0 24px 90px rgba(0, 0, 0, 0.45);
+      filter: drop-shadow(0 24px 48px rgba(0, 0, 0, 0.45));
     }
 
     .site-header {
@@ -335,6 +333,13 @@
       transform: translate(-50%, -50%) rotate(var(--angle)) translateY(-63px) rotate(calc(-1 * var(--angle)));
       animation: ipfs-gap-icon-upright 18s linear infinite, ipfs-icon-sparkle 2.8s ease-in-out infinite;
       animation-delay: 0s, var(--spark-delay, 0s);
+    }
+
+    span.ipfs-space-icon, span.ipfs-did-gap-icon {
+      display: grid;
+      place-items: center;
+      font-size: 10px;
+      line-height: 1;
     }
 
     @keyframes ipfs-gap-icon-upright {
@@ -516,7 +521,7 @@
       opacity: 0.85;
     }
 
-    .site-brand-artizen-a {
+    .site-brand-mark {
       width: 0.82em;
       height: 0.82em;
       object-fit: contain;
@@ -629,7 +634,7 @@
       margin-bottom: 22px;
     }
 
-    .about-artizen-logo {
+    .about-logo {
       width: 76px;
       height: 76px;
       object-fit: contain;
@@ -1593,7 +1598,6 @@
 
     .public-treasury-head h2 { margin: 0 0 6px; font-size: 1.7rem; color: #ffe39a; text-shadow: 0 0 18px rgba(255, 205, 92, 0.28); }
     .treasury-kicker { display: flex; align-items: center; gap: 8px; margin-bottom: 7px; color: #8ff5d3; font: 700 0.72rem ui-monospace, monospace; letter-spacing: 0.14em; text-transform: uppercase; }
-    .treasury-kicker img { width: 18px; height: 18px; object-fit: contain; filter: drop-shadow(0 0 7px rgba(122, 240, 198, 0.72)); }
     .treasury-light { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #ffd66d; box-shadow: 0 0 12px #ffd66d; animation: treasury-pulse 2.2s ease-in-out infinite; }
     @keyframes treasury-pulse { 50% { opacity: 0.42; transform: scale(0.72); } }
     .treasury-overview, .treasury-fund-grid { display: grid; gap: 10px; }
@@ -1755,7 +1759,7 @@
         gap: 10px;
         padding-top: 18px;
       }
-      .about-artizen-logo {
+      .about-logo {
         width: 54px;
         height: 54px;
       }
@@ -1852,23 +1856,23 @@
         </svg>
         <div id="ipfs-did-gap-icons" class="ipfs-did-gap-icons" aria-hidden="true">
           <img class="ipfs-did-gap-icon" style="--angle: 58deg; --spark-delay: -0.2s" src="./IPFS_Logo.png" alt="" />
-          <img class="ipfs-did-gap-icon" style="--angle: 67deg; --spark-delay: -0.8s" src="./Artizen_LOGO.png" alt="" />
+          <span class="ipfs-did-gap-icon" style="--angle: 67deg; --spark-delay: -0.8s">✨</span>
           <img class="ipfs-did-gap-icon" style="--angle: 76deg; --spark-delay: -1.4s" src="./IPFS_Logo.png" alt="" />
-          <img class="ipfs-did-gap-icon" style="--angle: 85deg; --spark-delay: -2s" src="./Artizen_LOGO.png" alt="" />
+          <span class="ipfs-did-gap-icon" style="--angle: 85deg; --spark-delay: -2s">✨</span>
           <img class="ipfs-did-gap-icon" style="--angle: 95deg; --spark-delay: -2.6s" src="./IPFS_Logo.png" alt="" />
-          <img class="ipfs-did-gap-icon" style="--angle: 104deg; --spark-delay: -3.2s" src="./Artizen_LOGO.png" alt="" />
+          <span class="ipfs-did-gap-icon" style="--angle: 104deg; --spark-delay: -3.2s">✨</span>
           <img class="ipfs-did-gap-icon" style="--angle: 113deg; --spark-delay: -3.8s" src="./IPFS_Logo.png" alt="" />
-          <img class="ipfs-did-gap-icon" style="--angle: 122deg; --spark-delay: -4.4s" src="./Artizen_LOGO.png" alt="" />
+          <span class="ipfs-did-gap-icon" style="--angle: 122deg; --spark-delay: -4.4s">✨</span>
         </div>
         <div id="ipfs-space-icons" class="ipfs-space-icons" aria-hidden="true">
           <img class="ipfs-space-icon" style="--angle: 0deg; --spark-delay: -0.2s" src="./IPFS_Logo.png" alt="" />
-          <img class="ipfs-space-icon" style="--angle: 45deg; --spark-delay: -0.8s" src="./Artizen_LOGO.png" alt="" />
+          <span class="ipfs-space-icon" style="--angle: 45deg; --spark-delay: -0.8s">✨</span>
           <img class="ipfs-space-icon" style="--angle: 90deg; --spark-delay: -1.4s" src="./IPFS_Logo.png" alt="" />
-          <img class="ipfs-space-icon" style="--angle: 135deg; --spark-delay: -2s" src="./Artizen_LOGO.png" alt="" />
+          <span class="ipfs-space-icon" style="--angle: 135deg; --spark-delay: -2s">✨</span>
           <img class="ipfs-space-icon" style="--angle: 180deg; --spark-delay: -2.6s" src="./IPFS_Logo.png" alt="" />
-          <img class="ipfs-space-icon" style="--angle: 225deg; --spark-delay: -3.2s" src="./Artizen_LOGO.png" alt="" />
+          <span class="ipfs-space-icon" style="--angle: 225deg; --spark-delay: -3.2s">✨</span>
           <img class="ipfs-space-icon" style="--angle: 270deg; --spark-delay: -3.8s" src="./IPFS_Logo.png" alt="" />
-          <img class="ipfs-space-icon" style="--angle: 315deg; --spark-delay: -4.4s" src="./Artizen_LOGO.png" alt="" />
+          <span class="ipfs-space-icon" style="--angle: 315deg; --spark-delay: -4.4s">✨</span>
         </div>
         <button id="ipfs-button" class="ipfs-button" type="button" aria-label="Open IPFS storage controls" aria-expanded="false"><img src="./IPFS_Logo.png" alt="" aria-hidden="true" /></button>
       </div>
@@ -1912,9 +1916,9 @@
     <button id="about-open" class="site-brand" type="button" aria-label="About ArtFi" aria-haspopup="dialog" aria-controls="about-dialog">
       <span class="site-brand-title">
         <span class="site-brand-endpoint">::-</span>
-        <img class="site-brand-artizen-a" src="./Artizen_LOGO.png" alt="Artizen" />
+        <img class="site-brand-mark" src="./assets/decentlending-avatar.webp" alt="" aria-hidden="true" />
         <span>ArtFi</span>
-        <img class="site-brand-artizen-a" src="./Artizen_LOGO.png" alt="Artizen" />
+        <img class="site-brand-mark" src="./assets/decentlending-avatar.webp" alt="" aria-hidden="true" />
         <span class="site-brand-endpoint">-::</span>
       </span>
       <span class="site-brand-subtitle">(Another Decent Frankenstein)</span>
@@ -1960,7 +1964,7 @@
     <div class="about-inner">
       <button id="about-close" class="about-close" type="button" aria-label="Close about ArtFi">&times;</button>
       <div class="about-branding">
-        <img class="about-artizen-logo" src="./Artizen_LOGO.png" alt="Artizen" />
+        <img class="about-logo" src="./assets/decentlending-avatar.webp" alt="DecentLending" />
         <div>
           <div class="about-kicker">Artizen creator liquidity</div>
           <h2 id="about-title">About ArtFi</h2>
@@ -1969,7 +1973,7 @@
       </div>
       <p class="about-copy">ArtFi helps first-season Artizen creators access zero-to-no-profit micro-liquidity, combining community onboarding with transparent, wallet-based settlement.</p>
       <section class="about-vision-video" aria-label="ArtFi project vision video">
-        <img src="./ArtFi_dMTv_qrcode.png" alt="QR code linking to the ArtFi project" />
+        <img src="./ArtFi_vision_qrcode.svg" alt="QR code linking to the ArtFi project" />
         <div>
           <strong>See the ArtFi vision</strong>
           <p>Scan this code with your phone camera to watch the project vision and promo video.</p>
@@ -2153,7 +2157,7 @@
         </div>
       </div>
       <div class="art">
-        <img class="coin" src="https://github.com/user-attachments/assets/58069599-d5d0-4bf3-a066-a2ac34234ff8" alt="ArtFi branding coin artwork" />
+        <img class="coin" src="./assets/decentlending-avatar.webp" alt="DecentLending: a sprouting coin held between two hands" />
       </div>
     </section>
 
@@ -2307,7 +2311,7 @@
     <section class="public-treasury" aria-label="Public treasury holdings">
       <div class="public-treasury-head">
         <div>
-          <div class="treasury-kicker"><span class="treasury-light"></span><img src="./Artizen_LOGO.png" alt="" aria-hidden="true" />ArtFi worklight</div>
+          <div class="treasury-kicker"><span class="treasury-light"></span>ArtFi worklight</div>
           <h2>Where the work is funded</h2>
           <p class="muted">A live view of ART glowing behind approved repository work on Base.</p>
         </div>
@@ -2622,8 +2626,9 @@
       localStorage.setItem("artfi-fund-registry", JSON.stringify(fundRegistry));
     };
     saveFundRegistry();
+    const defaultTokenImage = "./favicon.png";
     const defaultTokenRegistry = [
-      { symbol: "ART", address: artTokenAddress, decimals: 18, image: "./Artizen_LOGO.png" },
+      { symbol: "ART", address: artTokenAddress, decimals: 18, image: defaultTokenImage },
       { symbol: "USDC", address: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", decimals: 6, image: "./usdc.png" },
       { symbol: "BNUT", address: "0x25ACb773159Af5a5c672DEfe31C7Fff6a9A93736", decimals: 18, image: "./BigNuten.png" },
     ];
@@ -2637,7 +2642,7 @@
           symbol,
           address: String(token.address || ""),
           decimals: Number.isInteger(Number(token.decimals)) ? Number(token.decimals) : 18,
-          image: String(token.image || "./Artizen_LOGO.png"),
+          image: !token.image || /artizen/i.test(token.image) ? defaultTokenImage : String(token.image),
         });
       }
       return [...unique.values()];
@@ -2659,8 +2664,8 @@
     };
     saveTokenRegistry();
     const escapeHtml = value => String(value || "").replace(/[&<>"']/g, character => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[character]));
-    const tokenForAddress = address => tokenRegistry.find(token => token.address && token.address.toLowerCase() === String(address || "").toLowerCase()) || { symbol: "TOKEN", image: "./Artizen_LOGO.png", decimals: 18 };
-    const tokenBadge = (symbol, image) => `<span class="token-badge"><img src="${escapeHtml(image || "./Artizen_LOGO.png")}" alt="" aria-hidden="true">${escapeHtml(symbol)}</span>`;
+    const tokenForAddress = address => tokenRegistry.find(token => token.address && token.address.toLowerCase() === String(address || "").toLowerCase()) || { symbol: "TOKEN", image: defaultTokenImage, decimals: 18 };
+    const tokenBadge = (symbol, image) => `<span class="token-badge"><img src="${escapeHtml(image || defaultTokenImage)}" alt="" aria-hidden="true">${escapeHtml(symbol)}</span>`;
     const addressBadge = (address, { image = "./Ens_Eth_Breathe.gif", symbol = "" } = {}) => {
       const value = String(address || "");
       if (!/^0x[a-fA-F0-9]{40}$/.test(value)) return "";
@@ -2761,7 +2766,7 @@
         tokenRegistryStatus.textContent = `A token with symbol ${collision.symbol} or this address is already registered.`;
         return;
       }
-      let image = previous?.image || "./Artizen_LOGO.png";
+      let image = previous?.image || defaultTokenImage;
       const file = tokenImageInput.files?.[0];
       if (file) image = await new Promise((resolve, reject) => { const reader = new FileReader(); reader.onload = () => resolve(reader.result); reader.onerror = reject; reader.readAsDataURL(file); });
       const updated = { symbol, address, decimals, image };
@@ -3839,7 +3844,7 @@
             <div class="treasury-fund-links">
               ${fund.metadata?.websiteUrl && isHttpsUrl(fund.metadata.websiteUrl) ? `<a href="${escapeHtml(fund.metadata.websiteUrl)}" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🌐</span> website</a>` : ""}
               ${fund.metadata?.ens ? `<a href="https://app.ens.domains/${encodeURIComponent(fund.metadata.ens)}" target="_blank" rel="noopener noreferrer"><img src="./Ens_Eth_Breathe.gif" alt="" aria-hidden="true"> ENS: ${escapeHtml(fund.metadata.ens)}</a>` : ""}
-              ${fund.metadata?.artizenProjects?.filter(isHttpsUrl).map(url => `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer"><img src="./Artizen_LOGO.png" alt="" aria-hidden="true"> Artizen project</a>`).join("") || ""}
+              ${fund.metadata?.artizenProjects?.filter(isHttpsUrl).map(url => `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🎨</span> Artizen project</a>`).join("") || ""}
               ${fund.metadataUri && cidGatewayUrl(fund.metadataUri) ? `<a href="${escapeHtml(cidGatewayUrl(fund.metadataUri))}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(fund.metadataUri)}"><img src="./IPFS_Logo.png" alt="" aria-hidden="true"> Content Hash</a>` : ""}
             </div>
           </article>

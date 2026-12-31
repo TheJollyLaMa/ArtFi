@@ -1,10 +1,8 @@
 # ArtFi
 
-![ArtFi ENS header banner with QR code](ArtFi_ens_header_banner_with_qrcode.png)
+![DecentLending header: a sprouting coin held between two hands](assets/decentlending-header.webp)
 
 [ArtFi ENS profile](https://app.ens.domains/artfi.thejollylama.eth)
-
-![ArtFi branding](https://github.com/user-attachments/assets/58069599-d5d0-4bf3-a066-a2ac34234ff8)
 
 ArtFi is a simple soft-launch micro-liquidity layer for Artizen newcomers.
 
@@ -157,3 +155,12 @@ Keep the image in the deployed artifact when changing the build. After updating
 it, check the raw HTML and image response as a crawler; Discord and other services
 may cache earlier previews. ENS/IPFS snapshots need a separate site publication;
 metadata alone does not update an existing immutable snapshot.
+
+## Branding
+
+ArtFi uses the DecentLending (`decentlending.decentagency.eth`) art copied from
+DecentCanopy's `assets/ens-projects/`: `assets/decentlending-avatar.webp` (brand
+mark, About logo, hero and, as the 192 px `favicon.png`, the default token image)
+and `assets/decentlending-header.webp` (README banner). Do not use the Artizen
+logo or Artizen tree artwork anywhere in ArtFi; links to artizen.fund show no
+Artizen logo.

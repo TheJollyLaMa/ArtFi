@@ -5,9 +5,8 @@ on:
     branches: [main]
     paths:
       - index.html
-      - Artizen_LOGO.png
-      - ArtFi_Demo_min_qrcode.jpeg
-      - ArtFi_dMTv_qrcode.png
+      - ArtFi_vision_qrcode.svg
+      - assets/**
       - Ens_Eth_Breathe.gif
       - metamask.png
       - IPFS_Logo.png
@@ -69,8 +68,9 @@ jobs:
       - name: Assemble public site
         run: |
           mkdir -p _site/scripts
-          cp index.html Artizen_LOGO.png ArtFi_Demo_min_qrcode.jpeg ArtFi_dMTv_qrcode.png Ens_Eth_Breathe.gif metamask.png IPFS_Logo.png favicon.png usdc.png BigNuten.png payroll-queue.json _site/
+          cp index.html ArtFi_vision_qrcode.svg Ens_Eth_Breathe.gif metamask.png IPFS_Logo.png favicon.png usdc.png BigNuten.png payroll-queue.json _site/
           cp scripts/ucanStorage.mjs scripts/adminContractAbis.mjs _site/scripts/
+          cp -R assets _site/
           cp artizen-network-index.json _site/
           touch _site/.nojekyll
 
