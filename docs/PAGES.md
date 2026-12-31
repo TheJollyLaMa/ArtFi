@@ -28,10 +28,12 @@ indexer and is not included in the published site.
 
 The indexer splits rejected log queries into smaller, sequential block ranges,
 down to a single block if needed, and retries rate limits and server errors.
-If Base RPC still rejects a single-block query or retries are exhausted, the
-workflow fails before uploading or deploying; the last successful site remains
-published. Check the **Rebuild public Canopy index from Base events** step for
-the HTTP status and affected block range.
+If Base RPC still rejects a single-block query, refuses the runner (HTTP 403) or
+retries are exhausted, the workflow shows a warning and redeploys the site with
+the last published `artizen-network-index.json`, so site changes still go live
+while the index stays at its previous block. Check the **Rebuild public Canopy
+index from Base events** step for the HTTP status and affected block range. The
+deploy fails only if that published index cannot be downloaded either.
 
 ## Browser authorization
 
