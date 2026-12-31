@@ -31,9 +31,18 @@ down to a single block if needed, and retries rate limits and server errors.
 If Base RPC still rejects a single-block query, refuses the runner (HTTP 403) or
 retries are exhausted, the workflow shows a warning and redeploys the site with
 the last published `artizen-network-index.json`, so site changes still go live
-while the index stays at its previous block. Check the **Rebuild public Canopy
-index from Base events** step for the HTTP status and affected block range. The
-deploy fails only if that published index cannot be downloaded either.
+while the index stays at its previous block. If no published index exists, the
+site deploys without it and shows the network index as temporarily unavailable.
+Check the **Rebuild public Canopy index from Base events** step for the HTTP
+status and affected block range.
+
+As of December 2026 no free Base RPC serves this history: PublicNode requires a
+personal token for archive logs (HTTP 403) and the other public endpoints cap
+`eth_getLogs` at 0–100 blocks or reject it. A fresh index needs `BASE_RPC_URL`
+set to a keyed Base endpoint.
+
+Pages must use **GitHub Actions** as its build source. Branch ("legacy") builds
+publish the raw repository, race this workflow and drop the generated index.
 
 ## Browser authorization
 

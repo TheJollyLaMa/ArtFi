@@ -69,8 +69,13 @@ jobs:
         if: steps.index.outcome == 'failure'
         run: |
           echo "::warning::Base RPC index rebuild failed; reusing the last published artizen-network-index.json"
-          curl -fsSL "https://thejollylama.github.io/ArtFi/artizen-network-index.json" -o artizen-network-index.json
-          node -e "const i=require('./artizen-network-index.json'); if(!Array.isArray(i.publications)) process.exit(1); console.log('Reused index through block', i.toBlock)"
+          if curl -fsSL "https://thejollylama.github.io/ArtFi/artizen-network-index.json" -o published-index.json \
+            && node -e "const i=require('./published-index.json'); if(!Array.isArray(i.publications)) process.exit(1); console.log('Reused index through block', i.toBlock)"; then
+            mv published-index.json artizen-network-index.json
+          else
+            rm -f published-index.json artizen-network-index.json
+            echo "::warning::No published index is available; the site will show the network index as temporarily unavailable"
+          fi
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
@@ -81,7 +86,7 @@ jobs:
           cp index.html ArtFi_vision_qrcode.svg Ens_Eth_Breathe.gif metamask.png IPFS_Logo.png favicon.png usdc.png BigNuten.png payroll-queue.json _site/
           cp scripts/ucanStorage.mjs scripts/adminContractAbis.mjs _site/scripts/
           cp -R assets _site/
-          cp artizen-network-index.json _site/
+          if [ -f artizen-network-index.json ]; then cp artizen-network-index.json _site/; fi
           touch _site/.nojekyll
 
       - name: Upload Pages artifact
